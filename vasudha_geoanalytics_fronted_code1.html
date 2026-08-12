@@ -1,0 +1,1796 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Vasudha Geoanalytics | Geospatial Technology Startup | CII, NIT Warangal</title>
+<meta name="description" content="Vasudha Geoanalytics is a geospatial technology startup under Centre for Innovation and Incubation, NIT Warangal. We build software, web & mobile apps, and analytical tools for water, agriculture, urban systems, public health, climate change, and forests." />
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Merriweather:ital,wght@0,400;0,700;1,400&display=swap" rel="stylesheet" />
+
+<style>
+/* ===========================
+   CSS CUSTOM PROPERTIES
+   =========================== */
+:root {
+  /* Brand Colors */
+  --blue-900: #0f2557;
+  --blue-800: #163270;
+  --blue-700: #1d4191;
+  --blue-600: #2352b8;
+  --blue-500: #2563eb;
+  --blue-400: #3b82f6;
+  --blue-300: #93c5fd;
+  --blue-200: #bfdbfe;
+  --blue-100: #dbeafe;
+  --blue-50:  #eff6ff;
+
+  /* Neutrals */
+  --gray-900: #0f172a;
+  --gray-800: #1e293b;
+  --gray-700: #334155;
+  --gray-600: #475569;
+  --gray-500: #64748b;
+  --gray-400: #94a3b8;
+  --gray-300: #cbd5e1;
+  --gray-200: #e2e8f0;
+  --gray-100: #f1f5f9;
+  --gray-50:  #f8fafc;
+  --white:    #ffffff;
+
+  /* Accent */
+  --teal-600: #0d9488;
+  --teal-100: #ccfbf1;
+
+  /* Typography */
+  --font-body:    'Inter', system-ui, sans-serif;
+  --font-serif:   'Merriweather', Georgia, serif;
+
+  /* Spacing */
+  --section-pad: 6rem 5%;
+  --container: 1160px;
+
+  /* Shadows */
+  --shadow-sm: 0 1px 3px rgba(0,0,0,0.06), 0 1px 2px rgba(0,0,0,0.04);
+  --shadow-md: 0 4px 16px rgba(0,0,0,0.07), 0 2px 6px rgba(0,0,0,0.05);
+  --shadow-lg: 0 12px 32px rgba(0,0,0,0.09), 0 4px 12px rgba(0,0,0,0.06);
+
+  /* Radius */
+  --radius-sm: 6px;
+  --radius-md: 10px;
+  --radius-lg: 16px;
+  --radius-xl: 24px;
+}
+
+/* ===========================
+   RESET & BASE
+   =========================== */
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+html { scroll-behavior: smooth; font-size: 16px; }
+body {
+  font-family: var(--font-body);
+  color: var(--gray-800);
+  background: var(--white);
+  -webkit-font-smoothing: antialiased;
+  overflow-x: hidden;
+  line-height: 1.6;
+}
+img { max-width: 100%; display: block; }
+a { color: inherit; text-decoration: none; }
+ul { list-style: none; }
+button { font-family: inherit; cursor: pointer; border: none; background: none; }
+
+/* ===========================
+   UTILITY CLASSES
+   =========================== */
+.container {
+  max-width: var(--container);
+  margin: 0 auto;
+  padding: 0 5%;
+}
+/* Utility spacing classes */
+.mt-1 {
+    margin-top: 1rem;
+}
+.mx-auto {
+    margin: 0 auto;
+}
+.align-end {
+    align-self: end;
+}
+.section-label {
+  display: inline-block;
+  font-size: 0.72rem;
+  font-weight: 600;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  color: var(--blue-600);
+  margin-bottom: 0.75rem;
+}
+.section-title {
+  font-family: var(--font-serif);
+  font-size: clamp(1.75rem, 3.5vw, 2.5rem);
+  color: var(--gray-900);
+  line-height: 1.2;
+  font-weight: 700;
+  margin-bottom: 1rem;
+}
+.section-desc {
+  font-size: 1rem;
+  color: var(--gray-600);
+  line-height: 1.8;
+  max-width: 580px;
+}
+.btn {
+    display: inline-block;
+    padding: 0.75rem 1.75rem;
+    border-radius: var(--radius-sm);
+    font-weight: 600;
+    font-size: 0.9rem;
+    letter-spacing: 0.02em;
+    transition: all 0.3s ease;
+    cursor: pointer;
+}
+.btn-primary {
+    background: var(--blue-600);
+    color: var(--white);
+    box-shadow: 0 2px 8px rgba(37,99,235,0.25);
+}
+.btn-primary:hover {
+  background: var(--blue-700);
+  transform: translateY(-1px);
+  box-shadow: 0 4px 14px rgba(37,99,235,0.3);
+}
+.btn-outline {
+    border: 1.5px solid var(--blue-500);
+    color: var(--blue-600);
+}
+.btn-outline:hover {
+    background: var(--blue-50);
+    transform: translateY(-1px);
+}
+.fade-up {
+  opacity: 0;
+  transform: translateY(20px);
+  transition: opacity 0.55s ease, transform 0.55s ease;
+}
+.fade-up.visible {
+  opacity: 1;
+  transform: translateY(0);
+}
+/* ===========================
+   CARD COMPONENT
+   =========================== */
+
+.card {
+    background: var(--white);
+    border: 1px solid var(--gray-200);
+    border-radius: var(--radius-lg);
+    box-shadow: var(--shadow-md);
+}
+/* ===========================
+   FLEX UTILITIES
+   =========================== */
+
+.flex {
+    display: flex;
+}
+
+.flex-center {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
+
+.flex-between {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+.flex-column {
+    display: flex;
+    flex-direction: column;
+}
+
+/* ===========================
+   SPACING UTILITIES
+   =========================== */
+
+.mt-2 {
+    margin-top: 2rem;
+}
+
+.mb-2 {
+    margin-bottom: 2rem;
+}
+
+.text-center {
+    text-align: center;
+}
+/* ===========================
+   NAVIGATION
+   =========================== */
+#navbar {
+  position: fixed;
+  top: 0; left: 0; right: 0;
+  z-index: 999;
+  background: linear-gradient(90deg, #edf3fc 0%, #f4f8ff 60%, #edf3fc 100%);
+  backdrop-filter: blur(10px);
+  border-bottom: 1.5px solid #c8d9f0;
+  box-shadow: 0 2px 12px rgba(37,99,235,0.06);
+  transition: box-shadow 0.3s;
+}
+.nav-inner {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  max-width: var(--container);
+  margin: 0 auto;
+  padding: 0 5%;
+  min-height: 78px;
+}
+.nav-logo {
+  display: flex;
+  align-items: center;
+ gap: 0.9rem;
+  text-decoration: none;
+  flex-shrink: 0;
+}
+.logo-icon {
+    width: 60px;
+    height: 60px;
+    flex-shrink: 0;
+}
+.logo-icon img {
+    width: 100%;
+    height: 100%;
+    object-fit: contain;
+}
+.logo-text-wrap .name {
+    font-size: 1.6rem;
+    font-weight: 800;
+    color: #071A52;
+    letter-spacing: -0.02em;
+    line-height: 1;
+}
+.logo-text-wrap .sub {
+    font-size: 1rem;
+    font-weight: 700;
+    color: #0B5ED7;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+}
+.nav-links {
+  display: flex;
+  align-items: center;
+  gap: 0.25rem;
+}
+.nav-links li a {
+  display: block;
+  padding: 0.5rem 0.85rem;
+  font-size: 0.88rem;
+  font-weight: 500;
+  color: var(--gray-700);
+  border-radius: var(--radius-sm);
+  transition: color 0.2s, background 0.2s;
+}
+.nav-links li a:hover { color: var(--blue-600); background: var(--blue-50); }
+.nav-links li a.active { color: var(--blue-600); }
+.nav-cta-btn {
+  background: var(--blue-600) !important;
+  color: var(--white) !important;
+  border-radius: var(--radius-sm);
+  padding: 0.5rem 1.25rem !important;
+  font-weight: 600 !important;
+  margin-left: 0.5rem;
+  transition: background 0.2s !important;
+}
+.nav-cta-btn:hover { background: var(--blue-700) !important; color: var(--white) !important; }
+
+/* Hamburger */
+.hamburger {
+  display: none;
+  flex-direction: column;
+  gap: 5px;
+  background: none;
+  border: none;
+  padding: 0.35rem;
+  cursor: pointer;
+  border-radius: var(--radius-sm);
+}
+.hamburger span {
+  display: block;
+  width: 22px; height: 2px;
+  background: var(--gray-700);
+  border-radius: 2px;
+  transition: all 0.3s;
+}
+.hamburger.open span:nth-child(1) { transform: translateY(7px) rotate(45deg); }
+.hamburger.open span:nth-child(2) { opacity: 0; }
+.hamburger.open span:nth-child(3) { transform: translateY(-7px) rotate(-45deg); }
+
+/* Mobile Nav Drawer */
+.mobile-nav {
+  display: none;
+  position: fixed;
+  top: 68px; left: 0; right: 0;
+  background: #edf3fc;
+  border-bottom: 1.5px solid #c8d9f0;
+  box-shadow: var(--shadow-md);
+  z-index: 998;
+  padding: 1rem 5%;
+}
+.mobile-nav.open { display: block; }
+.mobile-nav ul {
+  display: flex;
+  flex-direction: column;
+  gap: 0.25rem;
+}
+.mobile-nav ul li a {
+  display: block;
+  padding: 0.75rem 1rem;
+  font-size: 0.95rem;
+  font-weight: 500;
+  color: var(--gray-700);
+  border-radius: var(--radius-sm);
+  transition: background 0.2s;
+}
+.mobile-nav ul li a:hover { background: var(--blue-50); color: var(--blue-600); }
+.mobile-nav ul li:last-child a {
+  background: var(--blue-600);
+  color: var(--white);
+  text-align: center;
+  margin-top: 0.5rem;
+  font-weight: 600;
+}
+
+/* ===========================
+   HERO SECTION
+   =========================== */
+#hero {
+  padding-top: 68px;
+  min-height: 100vh;
+  display: flex;
+  align-items: center;
+ background:
+    linear-gradient(
+        rgba(230,244,255,0.55),
+        rgba(245,250,255,0.60)
+    ),
+    url("BACKGROUND_IMAGE2.jpg");
+
+background-size: cover;
+background-position: center;
+background-repeat: no-repeat;
+background-attachment: fixed;
+background-size: cover;
+background-position: center;
+background-repeat: no-repeat;
+background-attachment: fixed;
+  position: relative;
+  overflow: hidden;
+}
+
+/* Subtle dot grid background */
+.hero-bg-pattern {
+  position: absolute;
+  inset: 0;
+  background-image: radial-gradient(circle, var(--gray-300) 1px, transparent 1px);
+  background-size: 28px 28px;
+  opacity: 0.4;
+  z-index: 0;
+}
+/* Blue glow blobs */
+.hero-blob-1 {
+  position: absolute;
+  top: -10%; right: -5%;
+  width: 520px; height: 520px;
+  background: radial-gradient(circle, rgba(37,99,235,0.08) 0%, transparent 70%);
+  z-index: 0;
+}
+.hero-blob-2 {
+  position: absolute;
+  bottom: -5%; left: -5%;
+  width: 400px; height: 400px;
+  background: radial-gradient(circle, rgba(13,148,136,0.06) 0%, transparent 70%);
+  z-index: 0;
+}
+
+.hero-content-wrap {
+  position: relative;
+  z-index: 1;
+  max-width: var(--container);
+  margin: 0 auto;
+  padding: 5rem 5%;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+  width: 100%;
+}
+
+.hero-startup-name {
+  font-family: var(--font-serif);
+  font-size: clamp(1.6rem, 3.5vw, 2.4rem);
+  font-weight: 700;
+  color: var(--blue-800);
+  letter-spacing: -0.01em;
+  margin-bottom: 0.5rem;
+}
+
+.hero-affiliation {
+  font-size: 0.9rem;
+  font-weight: 500;
+  color: var(--gray-500);
+  letter-spacing: 0.02em;
+  margin-bottom: 1.75rem;
+}
+
+.hero-title {
+    font-size: clamp(3rem, 6vw, 5rem);
+    font-weight: 800;
+    color: #0b1f4d;
+    line-height: 1.15;
+    text-shadow: 0 2px 8px rgba(255,255,255,0.35);
+}
+.hero-title .highlight {
+    color: #0056d6;
+    font-weight: 800;
+}
+
+.hero-subtitle {
+  font-size: 1.1rem;
+  color: var(--gray-600);
+  line-height: 1.8;
+  max-width: 640px;
+  margin-bottom: 2.5rem;
+  font-weight: 400;
+}
+
+.hero-actions {
+  display: flex;
+  gap: 1rem;
+  flex-wrap: wrap;
+  justify-content: center;
+  margin-bottom: 4rem;
+}
+
+/* Domain pills */
+.hero-domains {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.6rem;
+  justify-content: center;
+  max-width: 720px;
+}
+.domain-pill {
+  background: var(--white);
+  border: 1px solid var(--gray-200);
+  color: var(--gray-700);
+  font-size: 0.8rem;
+  font-weight: 500;
+  padding: 0.4rem 0.9rem;
+  border-radius: 100px;
+  box-shadow: var(--shadow-sm);
+  display: flex;
+  align-items: center;
+  gap: 0.4rem;
+}
+.domain-pill .dot {
+  width: 7px; height: 7px;
+  border-radius: 50%;
+  background: var(--blue-400);
+  flex-shrink: 0;
+}
+
+/* Divider bar */
+.section-divider {
+  width: 48px; height: 3px;
+  background: var(--blue-500);
+  border-radius: 2px;
+  margin-bottom: 1.5rem;
+}
+
+/* ===========================
+   ABOUT SECTION
+   =========================== */
+#about {
+  padding: var(--section-pad);
+  background: var(--gray-50);
+  border-top: 1px solid var(--gray-200);
+  border-bottom: 1px solid var(--gray-200);
+}
+.about-grid {
+  max-width: var(--container);
+  margin: 0 auto;
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 5rem;
+  align-items: center;
+}
+.about-visual {
+    padding: 2.5rem;
+    display: flex;
+    flex-direction: column;
+    gap: 1.5rem;
+}
+.about-visual-title {
+  font-size: 0.8rem;
+  font-weight: 600;
+  color: var(--gray-500);
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  margin-bottom: 0.25rem;
+}
+.capability-row {
+  display: flex;
+  align-items: flex-start;
+  gap: 1rem;
+  padding: 1rem;
+  background: var(--gray-50);
+  border-radius: var(--radius-md);
+  border: 1px solid var(--gray-200);
+  transition: border-color 0.2s, box-shadow 0.2s;
+}
+.capability-row:hover {
+  border-color: var(--blue-300);
+  box-shadow: var(--shadow-sm);
+}
+.cap-icon {
+  width: 40px; height: 40px;
+  background: var(--blue-50);
+  border: 1px solid var(--blue-200);
+  border-radius: var(--radius-sm);
+  display: flex; align-items: center; justify-content: center;
+  flex-shrink: 0;
+  font-size: 1.1rem;
+}
+.cap-text h4 { font-size: 0.9rem; font-weight: 600; color: var(--gray-800); margin-bottom: 0.2rem; }
+.cap-text p { font-size: 0.82rem; color: var(--gray-500); line-height: 1.5; }
+
+.about-text { padding: 0; }
+.about-text .section-desc { margin-bottom: 1rem; }
+.about-text .section-desc + .section-desc { margin-top: 0.75rem; }
+
+.nitw-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  background: var(--blue-50);
+  border: 1px solid var(--blue-200);
+  color: var(--blue-800);
+  font-size: 0.8rem;
+  font-weight: 600;
+  padding: 0.5rem 1rem;
+  border-radius: var(--radius-sm);
+  margin-top: 1.5rem;
+}
+
+/* ===========================
+   FOCUS AREAS SECTION
+   =========================== */
+#focus {
+  padding: var(--section-pad);
+  background: var(--white);
+}
+.focus-inner {
+  max-width: var(--container);
+  margin: 0 auto;
+}
+.focus-header {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 3rem;
+  align-items: end;
+  margin-bottom: 3rem;
+}
+.focus-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+  gap: 1.25rem;
+}
+.focus-card {
+    border-radius: var(--radius-md);
+    padding: 1.75rem;
+    transition: border-color .25s, box-shadow .25s, transform .25s;
+    position: relative;
+    overflow: hidden;
+}
+.focus-card::after {
+  content: '';
+  position: absolute;
+  bottom: 0; left: 0; right: 0;
+  height: 3px;
+  background: var(--blue-500);
+  transform: scaleX(0);
+  transform-origin: left;
+  transition: transform 0.35s ease;
+}
+.focus-card:hover {
+  border-color: var(--blue-300);
+  box-shadow: var(--shadow-md);
+  transform: translateY(-3px);
+}
+.focus-card:hover::after { transform: scaleX(1); }
+.focus-card-icon {
+  width: 44px; height: 44px;
+  background: var(--blue-50);
+  border: 1px solid var(--blue-200);
+  border-radius: var(--radius-sm);
+  display: flex; align-items: center; justify-content: center;
+  font-size: 1.25rem;
+  margin-bottom: 1rem;
+}
+.focus-card h3 {
+  font-size: 0.97rem;
+  font-weight: 700;
+  color: var(--gray-900);
+  margin-bottom: 0.5rem;
+}
+.focus-card p {
+  font-size: 0.84rem;
+  color: var(--gray-600);
+  line-height: 1.65;
+}
+
+/* ===========================
+   SERVICES SECTION
+   =========================== */
+#services {
+  padding: var(--section-pad);
+  background: var(--gray-50);
+  border-top: 1px solid var(--gray-200);
+  border-bottom: 1px solid var(--gray-200);
+}
+.services-inner {
+  max-width: var(--container);
+  margin: 0 auto;
+}
+.services-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 3.5rem;
+  margin-top: 3rem;
+  align-items: start;
+}
+.service-list {
+  display: flex;
+  flex-direction: column;
+}
+.service-item {
+  display: flex;
+  gap: 1.25rem;
+  padding: 1.5rem 0;
+  border-bottom: 1px solid var(--gray-200);
+  align-items: flex-start;
+}
+.service-item:first-child { padding-top: 0; }
+.service-num {
+  font-size: 0.75rem;
+  font-weight: 700;
+  color: var(--blue-400);
+  font-family: 'Courier New', monospace;
+  padding-top: 0.15rem;
+  flex-shrink: 0;
+  width: 28px;
+}
+.service-body h3 {
+  font-size: 0.97rem;
+  font-weight: 700;
+  color: var(--gray-900);
+  margin-bottom: 0.35rem;
+}
+.service-body p { font-size: 0.84rem; color: var(--gray-600); line-height: 1.6; }
+
+.services-aside {
+  padding: 2.25rem;
+  position: sticky;
+  top: 90px;
+}
+.aside-label {
+  font-size: 0.72rem;
+  font-weight: 700;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--blue-600);
+  margin-bottom: 0.5rem;
+}
+.services-aside h3 {
+  font-family: var(--font-serif);
+  font-size: 1.25rem;
+  color: var(--gray-900);
+  margin-bottom: 1rem;
+  line-height: 1.3;
+}
+.services-aside p {
+  font-size: 0.87rem;
+  color: var(--gray-600);
+  line-height: 1.75;
+  margin-bottom: 1.5rem;
+}
+.capability-chips {
+  display: flex;
+  flex-direction: column;
+  gap: 0.6rem;
+}
+.capability-chip {
+  display: flex;
+  align-items: center;
+  gap: 0.65rem;
+  font-size: 0.84rem;
+  color: var(--gray-700);
+  font-weight: 500;
+}
+.capability-chip::before {
+  content: '';
+  width: 20px; height: 20px;
+  border-radius: 50%;
+  background: var(--blue-100);
+  border: 1.5px solid var(--blue-300);
+  flex-shrink: 0;
+  display: flex; align-items: center; justify-content: center;
+  background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 10 8' xmlns='http://www.w3.org/2000/svg'%3E%3Cpath d='M1 4l2.5 2.5L9 1' stroke='%232563eb' stroke-width='1.5' fill='none' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E");
+  background-repeat: no-repeat;
+  background-position: center;
+  background-size: 10px;
+}
+
+/* ===========================
+   TEAM SECTION
+   =========================== */
+#team {
+  padding: var(--section-pad);
+  background: var(--white);
+}
+.team-inner {
+  max-width: var(--container);
+  margin: 0 auto;
+}
+.team-card-wrap {
+  display: flex;
+  justify-content: center;
+  margin-top: 3rem;
+}
+.team-card {
+  padding: 2.5rem;
+  box-shadow: var(--shadow-lg);
+  max-width: 700px;
+  width: 100%;
+  display: grid;
+  grid-template-columns: auto 1fr;
+  gap: 2.25rem;
+  align-items: start;
+}
+.team-photo {
+  width: 120px; height: 120px;
+  border-radius: var(--radius-md);
+  background: var(--blue-50);
+  border: 2px solid var(--blue-200);
+  flex-shrink: 0;
+  overflow: hidden;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+.team-photo img {
+  width: 100%; height: 100%; object-fit: cover;
+}
+.team-info h3 {
+  font-family: var(--font-serif);
+  font-size: 1.5rem;
+  color: var(--gray-900);
+  font-weight: 700;
+  margin-bottom: 0.3rem;
+}
+.team-role {
+  font-size: 0.85rem;
+  font-weight: 600;
+  color: var(--blue-600);
+  margin-bottom: 0.15rem;
+}
+.team-dept {
+  font-size: 0.83rem;
+  color: var(--gray-500);
+  margin-bottom: 1rem;
+}
+.team-info p {
+  font-size: 0.9rem;
+  color: var(--gray-600);
+  line-height: 1.75;
+  margin-bottom: 1rem;
+}
+.research-areas {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+  margin-top: 0.5rem;
+}
+.research-tag {
+  background: var(--blue-50);
+  border: 1px solid var(--blue-200);
+  color: var(--blue-700);
+  font-size: 0.75rem;
+  font-weight: 600;
+  padding: 0.3rem 0.75rem;
+  border-radius: 100px;
+}
+.team-links {
+  display: flex;
+  gap: 0.75rem;
+  margin-top: 1.25rem;
+}
+.team-link {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.4rem;
+  font-size: 0.82rem;
+  font-weight: 600;
+  color: var(--blue-600);
+  text-decoration: none;
+  padding: 0.45rem 0.9rem;
+  border: 1px solid var(--blue-300);
+  border-radius: var(--radius-sm);
+  transition: background 0.2s;
+}
+.team-link:hover { background: var(--blue-50); }
+.team-link svg { width: 13px; height: 13px; }
+
+/* Future team placeholder note - reserved for later use */
+
+/* ===========================
+   CONTACT SECTION
+   =========================== */
+#contact {
+  padding: var(--section-pad);
+  background: var(--gray-50);
+  border-top: 1px solid var(--gray-200);
+}
+.contact-inner {
+  max-width: var(--container);
+  margin: 0 auto;
+  display: grid;
+  grid-template-columns: 1fr 1.3fr;
+  gap: 5rem;
+  align-items: start;
+}
+.contact-info-col { padding-top: 0.5rem; }
+.contact-info-col .section-desc { margin-bottom: 2.5rem; }
+.contact-details { display: flex; flex-direction: column; gap: 1.25rem; }
+.contact-item {
+  display: flex;
+  align-items: flex-start;
+  gap: 0.9rem;
+}
+.contact-item-icon {
+  width: 40px; height: 40px;
+  background: var(--blue-50);
+  border: 1px solid var(--blue-200);
+  border-radius: var(--radius-sm);
+  display: flex; align-items: center; justify-content: center;
+  flex-shrink: 0;
+  font-size: 1rem;
+}
+.contact-item-text h4 {
+  font-size: 0.72rem;
+  font-weight: 700;
+  color: var(--gray-500);
+  text-transform: uppercase;
+  letter-spacing: 0.1em;
+  margin-bottom: 0.25rem;
+}
+.contact-item-text p, .contact-item-text a {
+  font-size: 0.92rem;
+  color: var(--gray-800);
+  font-weight: 500;
+  line-height: 1.5;
+}
+.contact-item-text a{
+    color: var(--gray-800);
+    text-decoration: none;
+    transition: 0.3s;
+}
+
+.contact-item-text a:hover{
+    color: #2563eb;
+    text-decoration: underline;
+}
+
+.contact-item-text a:hover{
+    color:#2563eb;
+    text-decoration:underline;
+}
+
+/* Form */
+.contact-form-wrap {
+  padding: 2.5rem;
+}
+.contact-form-wrap h3 {
+  font-family: var(--font-serif);
+  font-size: 1.25rem;
+  color: var(--gray-900);
+  margin-bottom: 1.5rem;
+}
+.form-row { display: grid; grid-template-columns: 1fr 1fr; gap: 1rem; }
+.form-group { margin-bottom: 1.1rem; }
+.form-group label {
+  display: block;
+  font-size: 0.78rem;
+  font-weight: 600;
+  color: var(--gray-700);
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  margin-bottom: 0.45rem;
+}
+.form-group input,
+.form-group select,
+.form-group textarea {
+  width: 100%;
+  background: var(--white);
+  border: 1.5px solid var(--gray-300);
+  border-radius: var(--radius-sm);
+  padding: 0.72rem 1rem;
+  font-family: var(--font-body);
+  font-size: 0.9rem;
+  color: var(--gray-900);
+  transition: border-color 0.2s, box-shadow 0.2s;
+  outline: none;
+  appearance: none;
+  -webkit-appearance: none;
+}
+.form-group input:focus,
+.form-group select:focus,
+.form-group textarea:focus {
+  border-color: var(--blue-500);
+  box-shadow: 0 0 0 3px rgba(37,99,235,0.1);
+}
+.form-group input::placeholder,
+.form-group textarea::placeholder { color: var(--gray-400); }
+.form-group textarea { resize: vertical; min-height: 110px; }
+.form-group select { background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%2394a3b8' stroke-width='2'%3E%3Cpath d='M6 9l6 6 6-6'/%3E%3C/svg%3E"); background-repeat: no-repeat; background-position: right 0.75rem center; background-size: 16px; }
+.btn-submit {
+  width: 100%;
+  padding: 0.85rem;
+  background: var(--blue-600);
+  color: var(--white);
+  border: none;
+  border-radius: var(--radius-sm);
+  font-family: var(--font-body);
+  font-size: 0.95rem;
+  font-weight: 600;
+  cursor: pointer;
+  transition: background 0.2s, transform 0.2s;
+  letter-spacing: 0.02em;
+  margin-top: 0.5rem;
+}
+.btn-submit:hover { background: var(--blue-700); transform: translateY(-1px); }
+.btn-submit.sent { background: var(--teal-600); }
+
+/* ===========================
+   FOOTER
+   =========================== */
+footer {
+  background: var(--gray-900);
+  color: var(--gray-400);
+  padding: 4rem 5% 2rem;
+}
+.footer-top {
+  max-width: var(--container);
+  margin: 0 auto;
+  display: grid;
+  grid-template-columns: 2fr 1fr 1fr 1fr;
+  gap: 3rem;
+  padding-bottom: 3rem;
+  border-bottom: 1px solid rgba(255,255,255,0.08);
+}
+.footer-brand .logo-text-wrap .name { color: var(--white); }
+.footer-brand .logo-text-wrap .sub { color: var(--blue-400); }
+.footer-brand .logo-icon{
+    width:60px;
+    height:60px;
+    background:none;
+    border-radius:0;
+    display:flex;
+    align-items:center;
+    justify-content:center;
+}
+.footer-brand .logo-icon img{
+    width:100%;
+    height:100%;
+    object-fit:contain;
+}
+.footer-desc {
+  font-size: 0.85rem;
+  line-height: 1.75;
+  color: var(--gray-400);
+  margin: 1rem 0 1.5rem;
+  max-width: 280px;
+}
+.footer-col h4 {
+  font-size: 0.72rem;
+  font-weight: 700;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--white);
+  margin-bottom: 1rem;
+}
+.footer-col ul li { margin-bottom: 0.6rem; }
+.footer-col ul li a {
+  font-size: 0.85rem;
+  color: var(--gray-400);
+  transition: color 0.2s;
+}
+.footer-col ul li a:hover { color: var(--blue-300); }
+.footer-nitw {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.45rem;
+  background: rgba(37,99,235,0.15);
+  border: 1px solid rgba(37,99,235,0.3);
+  color: var(--blue-300);
+  font-size: 0.75rem;
+  font-weight: 600;
+  padding: 0.45rem 0.9rem;
+  border-radius: 100px;
+}
+.footer-bottom {
+  max-width: var(--container);
+  margin: 0 auto;
+  padding-top: 2rem;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 0.75rem;
+}
+.footer-bottom p { font-size: 0.8rem; color: var(--gray-500); }
+.footer-bottom a { color: var(--gray-500); font-size: 0.8rem; transition: color 0.2s; }
+.footer-bottom a:hover { color: var(--blue-300); }
+.footer-legal { display: flex; gap: 1.5rem; }
+
+/* ===========================
+   COMING SOON PLACEHOLDER
+   (for future Products section)
+   =========================== */
+.coming-soon-section {
+  /* This section is hidden — structure is in place for future use */
+  display: none;
+}
+
+/* ===========================
+   RESPONSIVE
+   =========================== */
+@media (max-width: 1024px) {
+  .about-grid { grid-template-columns: 1fr; gap: 2.5rem; }
+  .services-grid { grid-template-columns: 1fr; gap: 2.5rem; }
+  .services-aside { position: static; }
+  .contact-inner { grid-template-columns: 1fr; gap: 2.5rem; }
+  .footer-top { grid-template-columns: 1fr 1fr; gap: 2rem; }
+  .focus-header { grid-template-columns: 1fr; gap: 1rem; }
+}
+
+@media (max-width: 768px) {
+  :root { --section-pad: 4rem 5%; }
+  .nav-links { display: none; }
+  .hamburger { display: flex; }
+  .hero-content-wrap { padding: 4rem 5%; }
+  .team-card { grid-template-columns: 1fr; text-align: center; }
+  .team-photo { margin: 0 auto; }
+  .research-areas { justify-content: center; }
+  .team-links { justify-content: center; }
+  .footer-top { grid-template-columns: 1fr; gap: 2rem; }
+  .footer-brand{
+    display:flex;
+    align-items:center;
+    gap:18px;
+}
+  .footer-desc { max-width: 100%; }
+  .footer-bottom { flex-direction: column; text-align: center; }
+  .footer-legal { flex-direction: column; gap: 0.5rem; text-align: center; }
+  .form-row { grid-template-columns: 1fr; }
+}
+
+@media (max-width: 540px) {
+  .hero-title { font-size: 2rem; }
+  .hero-actions { flex-direction: column; align-items: center; }
+  .hero-actions .btn-primary,
+  .hero-actions .btn-outline { width: 100%; max-width: 300px; text-align: center; }
+  .focus-grid { grid-template-columns: 1fr; }
+}
+</style>
+</head>
+<body>
+
+<!-- ==============================
+     NAVBAR
+     ============================== -->
+<nav id="navbar">
+  <div class="nav-inner">
+    <a href="#" class="nav-logo" aria-label="Vasudha Geoanalytics Home">
+      <div class="logo-icon">
+    <img src="LOGO.jpeg"
+         alt="Vasudha Geoanalytics Logo">
+</div>
+      <div class="logo-text-wrap">
+        <span class="name">Vasudha</span>
+        <span class="sub">Geoanalytics</span>
+      </div>
+    </a>
+
+    <ul class="nav-links" id="navLinks">
+      <li><a href="#about">About</a></li>
+      <li><a href="#focus">Focus Areas</a></li>
+      <li><a href="#services">Services</a></li>
+      <li><a href="#team">Team</a></li>
+      <li><a href="#contact" class="nav-cta-btn">Contact Us</a></li>
+    </ul>
+
+    <button class="hamburger" id="hamburger" aria-label="Toggle mobile menu" onclick="toggleMobileNav()">
+      <span></span><span></span><span></span>
+    </button>
+  </div>
+</nav>
+
+<!-- Mobile Nav -->
+<div class="mobile-nav" id="mobileNav">
+  <ul>
+    <li><a href="#about" onclick="closeMobileNav()">About</a></li>
+    <li><a href="#focus" onclick="closeMobileNav()">Focus Areas</a></li>
+    <li><a href="#services" onclick="closeMobileNav()">Services</a></li>
+    <li><a href="#team" onclick="closeMobileNav()">Team</a></li>
+    <li><a href="#contact" onclick="closeMobileNav()">Contact Us</a></li>
+  </ul>
+</div>
+
+
+<!-- ==============================
+     HERO SECTION
+     ============================== -->
+<section id="hero">
+  <div class="hero-bg-pattern" aria-hidden="true"></div>
+  <div class="hero-blob-1" aria-hidden="true"></div>
+  <div class="hero-blob-2" aria-hidden="true"></div>
+
+  <div class="hero-content-wrap">
+
+    <!-- Startup Name -->
+    <div class="hero-startup-name fade-up">Vasudha Geoanalytics</div>
+
+    <!-- Affiliation Line - plain text, no box -->
+    <div class="hero-affiliation fade-up">
+      Startup under Centre for Innovation and Incubation (CII), NIT Warangal
+    </div>
+
+    <!-- Main Title -->
+    <h1 class="hero-title fade-up">
+      Geospatial Intelligence for a<br/>
+      <span class="highlight">Smarter & Sustainable World</span>
+    </h1>
+
+    <!-- Action Buttons -->
+    <div class="hero-actions fade-up">
+      <a href="#services" class="btn btn-primary">Explore Our Services</a>
+      <a href="#contact" class="btn btn-outline">Get in Touch</a>
+    </div>
+
+    <!-- Domain Pills -->
+    <div class="hero-domains fade-up" aria-label="Focus domains">
+      <div class="domain-pill"><span class="dot"></span>Water Resources</div>
+      <div class="domain-pill"><span class="dot"></span>Agriculture</div>
+      <div class="domain-pill"><span class="dot"></span>Urban &amp; Rural Systems</div>
+      <div class="domain-pill"><span class="dot"></span>Public Health</div>
+      <div class="domain-pill"><span class="dot"></span>Climate Change</div>
+      <div class="domain-pill"><span class="dot"></span>Forest Systems</div>
+      <div class="domain-pill"><span class="dot"></span>Banking &amp; Finance</div>
+    </div>
+
+  </div>
+</section>
+
+
+<!-- ==============================
+     ABOUT SECTION
+     ============================== -->
+<section id="about">
+  <div class="about-grid">
+
+    <!-- Visual / Capabilities Card -->
+    <div class="about-visual card fade-up">
+      <div>
+        <div class="about-visual-title">Core Capabilities</div>
+      </div>
+      <div class="capability-row">
+        <div class="cap-icon">🌐</div>
+        <div class="cap-text">
+          <h4>GIS Software &amp; Web Applications</h4>
+          <p>Custom GIS platforms, interactive mapping dashboards, and mobile field applications.</p>
+        </div>
+      </div>
+      <div class="capability-row">
+        <div class="cap-icon">🤖</div>
+        <div class="cap-text">
+          <h4>Geospatial Analytics &amp; AI/ML</h4>
+          <p>AI-powered spatial modeling, predictive analytics, and decision-support tools.</p>
+        </div>
+        </div>
+        <div class="capability-row">
+        <div class="cap-icon">🛰️</div>
+        <div class="cap-text">
+          <h4>Remote Sensing & Earth Observation</h4>
+          <p>Satellite data analysis for monitoring land, water, environment, and infrastructure.</p>
+        </div>
+      </div>
+      <div class="capability-row">
+        <div class="cap-icon">📡</div>
+        <div class="cap-text">
+          <h4>Sensor-Based IoT Networks</h4>
+          <p>End-to-end deployment of sensor networks for environmental data collection and dissemination.</p>
+        </div>
+      </div>
+    </div>
+
+    <!-- Text Content -->
+    <div class="about-text fade-up">
+      <span class="section-label">About Us</span>
+      <div class="section-divider"></div>
+      <h2 class="section-title">Turning Geospatial Data into Actionable Intelligence</h2>
+      <p class="section-desc">
+        Vasudha Geoanalytics is a technology startup specializing in the development of software applications,
+        web and mobile apps, and analytical tools for geospatial technologies. Our work spans across water resources,
+       agriculture, urban and rural systems, public health, climate change, and forests.
+      </p>
+      <p class="section-desc mt-1">
+        We create value-added products derived from remotely sensed data and engage in sensor-based
+        network data collection and dissemination. Our work combines academic research excellence with
+        real-world engineering to deliver solutions that matter.
+      </p>
+      <div class="nitw-badge">
+        🏛️ &nbsp; Supported by Centre for Innovation and Incubation, NIT Warangal, Telangana
+      </div>
+    </div>
+
+  </div>
+</section>
+
+
+<!-- ==============================
+     FOCUS AREAS SECTION
+     ============================== -->
+<section id="focus">
+  <div class="focus-inner">
+    <div class="focus-header">
+      <div>
+        <span class="section-label">Focus Domains</span>
+        <div class="section-divider"></div>
+        <h2 class="section-title">Our Areas of Application</h2>
+      </div>
+      <p class="section-desc" style="align-self: end;">
+        We apply geospatial intelligence across critical sectors that directly impact communities, ecosystems, and governance.
+      </p>
+    </div>
+
+    <div class="focus-grid">
+      <div class="focus-card card fade-up">
+        <div class="focus-card-icon">💧</div>
+        <h3>Water Resources</h3>
+        <p> Optimal Water Resource Management, Watershed analysis & flood Risk Assessment.</p> 
+      </div>
+      <div class="focus-card card fade-up">
+         <div class="focus-card-icon">🌾</div>
+        <h3>Agriculture</h3>
+        <p>High Resolution Climate Information For The Farming community.</p>
+      </div>
+      <div class="focus-card card fade-up">
+        <div class="focus-card-icon">🌲</div>
+        <h3>Urban &amp; Rural Systems</h3>
+         <p>Urban growth monitoring, land use change analysis, infrastructure planning, and rural development analytics.</p>
+      </div>
+      <div class="focus-card card fade-up">
+        <div class="focus-card-icon">⚡</div>
+        <h3>Energy</h3>
+         <p>Solar site suitability analysis, Renewable energy analytics, Wind resource assessment, Power infrastructure mapping.</p>
+      </div>
+      <div class="focus-card card fade-up">
+        <div class="focus-card-icon">🏗️</div>
+        <h3>Real Estate & Infrastructure</h3>
+         <p>Site suitability analysis, Location intelligence, Land & Infrastructure Planning, Asset management. </p>
+      </div>
+      <div class="focus-card card fade-up">
+        <div class="focus-card-icon">🏥</div>
+        <h3>Public Health</h3>
+        <p>Disease spread modeling, health facility accessibility analysis, environmental health risk assessment, and epidemiological mapping.</p>
+      </div>
+      <div class="focus-card card fade-up">
+        <div class="focus-card-icon">🌡️</div>
+        <h3>Climate Change</h3>
+        <p> Climate risk assessment, and vulnerability index modeling.</p>
+      </div>
+      <div class="focus-card card fade-up">
+        <div class="focus-card-icon">🏙️</div>
+        <h3>Forest Systems</h3>
+        <p>Forest cover change detection, biomass estimation, biodiversity mapping, and deforestation monitoring with real-time alerts.</p>
+      </div>
+      <div class="focus-card card fade-up">
+        <div class="focus-card-icon">🏦</div>
+        <h3>Banking &amp; Finance</h3>
+        <p>Location intelligence for branch planning, agricultural credit risk assessment, property valuation, and geo-enabled financial inclusion.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+
+<!-- ==============================
+     SERVICES SECTION
+     ============================== -->
+<section id="services">
+  <div class="services-inner">
+    <span class="section-label">What We Do</span>
+    <div class="section-divider"></div>
+    <h2 class="section-title">Our Services</h2>
+    <p class="section-desc">From custom software development to field sensor networks, we deliver end-to-end geospatial solutions.</p>
+
+    <div class="services-grid">
+      <!-- Service List -->
+      <div class="service-list fade-up">
+        <div class="service-item">
+          <span class="service-num">01</span>
+          <div class="service-body">
+            <h3>Geospatial Software Development</h3>
+            <p>Custom GIS applications, spatial databases, and analytical platforms built to your specific workflow and requirements.</p>
+          </div>
+        </div>
+        <div class="service-item">
+          <span class="service-num">02</span>
+          <div class="service-body">
+            <h3>Web &amp; Mobile Applications</h3>
+            <p>Interactive mapping apps, dashboards, and field data collection tools for both web and mobile platforms.</p>
+          </div>
+        </div>
+        <div class="service-item">
+          <span class="service-num">03</span>
+          <div class="service-body">
+            <h3>Sensor Network Data Systems</h3>
+            <p>End-to-end IoT sensor deployment, data collection pipelines, and real-time dissemination platforms for environmental monitoring.</p>
+          </div>
+        </div>
+        <div class="service-item">
+          <span class="service-num">04</span>
+          <div class="service-body">
+            <h3>Analytical &amp; Decision Support Tools</h3>
+            <p>Spatial analytics engines, predictive models, and decision-support dashboards for planners, researchers, and policymakers.</p>
+          </div>
+           </div>
+          <div class="service-item">
+          <span class="service-num">05</span>
+          <div class="service-body">
+            <h3> Customised Geospatial Solutions.</h3>
+            <p>Tailored geospatial solutions & implementation.</p>
+          </div>
+        </div>
+      </div>
+
+      <!-- Aside Panel -->
+      <div class="services-aside card fade-up">
+        <div class="aside-label">Why Choose Vasudha Geoanalytics?</div>
+        <h3></h3>
+        <p>
+         We combine cutting-edge geospatial technologies with practical domain expertise to deliver scalable, reliable, and client-focused solutions for governments, industries, and research organizations. 
+        </p>
+        <div class="capability-chips">
+          <div class="capability-chip">Tailor-made solutions for every project</div>
+          <div class="capability-chip">Modern GIS, AI & cloud technologies</div>
+          <div class="capability-chip">Research-backed innovation with industry focus</div>
+          <div class="capability-chip">Strong technical expertise</div>
+          <div class="capability-chip">Incubated at CII, NIT Warangal</div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ==============================
+     PLACEHOLDER: PRODUCTS / PLATFORMS
+     (Hidden — structure ready for future use)
+     ============================== -->
+<section id="products" class="coming-soon-section">
+  <!--
+    This section is intentionally left empty.
+    Structure is in place for future product additions.
+    Add product cards here when ready to go live.
+    Example product card structure available on request.
+  -->
+</section>
+
+
+<!-- ==============================
+     TEAM SECTION
+     ============================== -->
+<section id="team">
+  <div class="team-inner">
+    <div style="text-align: center; max-width: 560px; margin: 0 auto 3rem;">
+      <span class="section-label">Leadership</span>
+      <div class="section-divider" style="margin: 0 auto 1.5rem;"></div>
+      <h2 class="section-title">Founder</h2>
+      <p class="section-desc" style="margin: 0 auto;">
+        Vasudha Geoanalytics is built on deep academic research expertise in geospatial science and civil engineering.
+      </p>
+    </div>
+
+    <div class="team-card-wrap">
+      <div class="team-card card fade-up">
+        <!-- Photo -->
+        <div class="team-photo">
+          <img src="assets/kvreddy.jpg" alt="Prof. K. Venkata Reddy" />
+        </div>
+
+        <!-- Info -->
+        <div class="team-info">
+          <h3>Prof. K. Venkata Reddy</h3>
+          <div class="team-role">Founder,  Vasudha Geoanalytics</div>
+          <div class="team-dept">Professor, Department of Civil Engineering, NIT Warangal</div>
+          <p>
+            Prof. K. Venkata Reddy is a Professor in the Department of Civil Engineering at
+            National Institute of Technology, Warangal. With expertise spanning AI-ML applications
+            in geospatial systems, climate change impact studies, watershed modelling and management,
+            and low-cost sensor systems, he brings deep academic research experience to the foundation of Vasudha Geoanalytics.
+          </p>
+          <div>
+            <div style="font-size: 0.78rem; font-weight: 600; color: var(--gray-500); text-transform: uppercase; letter-spacing: 0.08em; margin-bottom: 0.6rem;">Research Areas</div>
+            <div class="research-areas">
+              <span class="research-tag">AI-ML in Geospatial Systems</span>
+              <span class="research-tag">Climate Change Impact Studies</span>
+              <span class="research-tag">Watershed Modelling &amp; Management</span>
+              <span class="research-tag">Rural &amp; Urban Geospatial Applications</span>
+              <span class="research-tag">Low-Cost Sensor Systems</span>
+            </div>
+          </div>
+          <div class="team-links">
+            <a href="https://erp.nitw.ac.in/ext/profile/ce-kvreddy" target="_blank" rel="noopener" class="team-link">
+              <svg viewBox="0 0 14 14" fill="none" xmlns="http://www.w3.org/2000/svg">
+                <path d="M7 1H2a1 1 0 00-1 1v9a1 1 0 001 1h9a1 1 0 001-1V8" stroke="currentColor" stroke-width="1.3" stroke-linecap="round"/>
+                <path d="M9 1h4m0 0v4m0-4L6.5 7.5" stroke="currentColor" stroke-width="1.3" stroke-linecap="round" stroke-linejoin="round"/>
+              </svg>
+              NIT Warangal Profile
+            </a>
+            <a href="mailto:vasudhageoanalytics@gmail.com" class="team-link">
+              <svg viewBox="0 0 14 14" fill="none" xmlns="http://www.w3.org/2000/svg">
+                <rect x="1" y="3" width="12" height="8" rx="1" stroke="currentColor" stroke-width="1.3"/>
+                <path d="M1 4l6 4 6-4" stroke="currentColor" stroke-width="1.3" stroke-linecap="round"/>
+              </svg>
+              Contact
+            </a>
+          </div>
+        </div>
+      </div>
+    </div>
+
+  </div>
+</section>
+
+
+<!-- ==============================
+     CONTACT SECTION
+     ============================== -->
+<section id="contact">
+  <div class="contact-inner">
+
+    <!-- Contact Info -->
+    <div class="contact-info-col fade-up">
+      <span class="section-label">Contact</span>
+      <div class="section-divider"></div>
+      <h2 class="section-title">Get in Touch</h2>
+      <p class="section-desc">
+        Whether you have a project proposal, research collaboration, or want to learn more about
+        our geospatial services, we'd love to hear from you.
+      </p>
+
+      <div class="contact-details">
+        <div class="contact-item">
+    <div class="contact-item-icon">📍</div>
+
+    <div class="contact-item-text">
+        <h4>Office Location</h4>
+
+        <a
+            href="https://www.google.com/maps/dir/?api=1&destination=National+Institute+of+Technology+Warangal+Telangana+506004"
+            target="_blank"
+            rel="noopener noreferrer"
+        >
+            Vasudha Geoanalytics<br>
+            Centre for Innovation & Incubation (CII)<br>
+            National Institute of Technology Warangal<br>
+            Telangana – 506004, India
+        </a>
+    </div>
+</div>
+        <div class="contact-item">
+    <div class="contact-item-icon">✉️</div>
+
+    <div class="contact-item-text">
+        <h4>Email</h4>
+
+        <a href="https://mail.google.com/mail/?view=cm&fs=1&to=vasudhageoanalytics@gmail.com&su=Business%20Inquiry"
+   target="_blank"
+   rel="noopener noreferrer">
+    vasudhageoanalytics@gmail.com
+</a>
+    </div>
+</div>
+        <div class="contact-item">
+          <div class="contact-item-icon">📞</div>
+          <div class="contact-item-text">
+            <h4>Phone</h4>
+            <a href="tel:+919441666379">+91 94416 66379</a>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Contact Form -->
+    <div class="contact-form-wrap card fade-up">
+      <h3>Send Us a Message</h3>
+
+      <div class="form-row">
+        <div class="form-group">
+          <label for="fname">First Name</label>
+          <input type="text" id="fname" name="fname" placeholder="Your first name" autocomplete="given-name" />
+        </div>
+        <div class="form-group">
+          <label for="lname">Last Name</label>
+          <input type="text" id="lname" name="lname" placeholder="Your last name" autocomplete="family-name" />
+        </div>
+      </div>
+
+      <div class="form-group">
+        <label for="email">Email Address</label>
+        <input type="email" id="email" name="email" placeholder="you@organization.com" autocomplete="email" />
+      </div>
+
+      <div class="form-group">
+        <label for="org">Organization / Institution</label>
+        <input type="text" id="org" name="org" placeholder="Your organization" />
+      </div>
+
+      <div class="form-group">
+        <label for="interest">Area of Interest</label>
+        <select id="interest" name="interest">
+          <option value="" disabled selected>Select a focus area…</option>
+          <option>Agriculture</option>
+          <option>Water Resources</option>
+          <option>Forest Systems</option>
+          <option>Public Health</option>
+          <option>Climate Change</option>
+          <option>Urban &amp; Rural Systems</option>
+          <option>Banking &amp; Finance</option>
+          <option>Geospatial Software / App Development</option>
+          <option>Research Collaboration</option>
+          <option>Other</option>
+        </select>
+      </div>
+
+      <div class="form-group">
+        <label for="message">Message</label>
+        <textarea id="message" name="message" placeholder="Tell us about your project, query, or collaboration idea…"></textarea>
+      </div>
+
+      <button class="btn-submit" id="submitBtn" onclick="handleSubmit(event)">Send Message →</button>
+    </div>
+
+  </div>
+</section>
+
+
+<!-- ==============================
+     FOOTER
+     ============================== -->
+<footer>
+  <div class="footer-top">
+
+    <div class="footer-brand">
+     <a href="#" class="nav-logo footer-logo">
+
+    <div class="logo-icon">
+        <img src="LOGO.jpeg" alt="Vasudha Geoanalytics Logo">
+    </div>
+
+    <div class="logo-text-wrap">
+        <span class="name">Vasudha</span>
+        <span class="sub">Geoanalytics</span>
+    </div>
+
+</a>
+      <p class="footer-desc">
+        Geospatial intelligence for agriculture, water, forests, public health, climate change,
+        urban systems, and banking. Powered by remote sensing, IoT sensors, and AI-driven analytics.
+      </p>
+      <div class="footer-nitw">🏛️ &nbsp; CII, NIT Warangal</div>
+    </div>
+
+    <div class="footer-col">
+      <h4>Company</h4>
+      <ul>
+        <li><a href="#about">About Us</a></li>
+        <li><a href="#team">Our Team</a></li>
+        <li><a href="#contact">Contact</a></li>
+      </ul>
+    </div>
+
+    <div class="footer-col">
+      <h4>Services</h4>
+      <ul>
+        <li><a href="#services">Software Development</a></li>
+        <li><a href="#services">Web &amp; Mobile Apps</a></li>
+        <li><a href="#services">Remote Sensing</a></li>
+        <li><a href="#services">Sensor Networks</a></li>
+        <li><a href="#services">Analytics Tools</a></li>
+      </ul>
+    </div>
+
+    <div class="footer-col">
+      <h4>Focus Areas</h4>
+      <ul>
+        <li><a href="#focus">Agriculture</a></li>
+        <li><a href="#focus">Water Resources</a></li>
+        <li><a href="#focus">Forest Systems</a></li>
+        <li><a href="#focus">Public Health</a></li>
+        <li><a href="#focus">Climate Change</a></li>
+        <li><a href="#focus">Urban &amp; Rural</a></li>
+      </ul>
+    </div>
+
+  </div>
+
+  <div class="footer-bottom">
+    <p>© 2026 Vasudha Geoanalytics. A Startup Initiative under Centre for Innovation and Incubation, NIT Warangal. All rights reserved.</p>
+    <div class="footer-legal">
+      <a href="#">Privacy Policy</a>
+      <a href="#">Terms of Use</a>
+    </div>
+  </div>
+</footer>
+
+
+<!-- ==============================
+     JAVASCRIPT
+     ============================== -->
+<script>
+  'use strict';
+  /* --- Mobile Nav Toggle --- */
+  function toggleMobileNav() {
+    const nav = document.getElementById('mobileNav');
+    const btn = document.getElementById('hamburger');
+    nav.classList.toggle('open');
+    btn.classList.toggle('open');
+    document.body.style.overflow = nav.classList.contains('open') ? 'hidden' : '';
+  }
+  function closeMobileNav() {
+    document.getElementById('mobileNav').classList.remove('open');
+    document.getElementById('hamburger').classList.remove('open');
+    document.body.style.overflow = '';
+  }
+
+  /* --- Navbar Scroll Shadow --- */
+  window.addEventListener('scroll', () => {
+    const nav = document.getElementById('navbar');
+    nav.style.boxShadow = window.scrollY > 10
+      ? '0 3px 20px rgba(37,99,235,0.1)'
+      : '0 2px 12px rgba(37,99,235,0.06)';
+  });
+
+  /* --- Scroll-Triggered Fade-Up Animations --- */
+  const observer = new IntersectionObserver((entries) => {
+    entries.forEach((entry, i) => {
+      if (entry.isIntersecting) {
+        setTimeout(() => {
+          entry.target.classList.add('visible');
+        }, entry.target.dataset.delay || 0);
+        observer.unobserve(entry.target);
+      }
+    });
+  }, { threshold: 0.1 });
+ 
+  // Stagger delays for grid children
+  document.querySelectorAll('.focus-grid .focus-card').forEach((el, i) => {
+    el.dataset.delay = i * 60;
+  });
+
+  document.querySelectorAll('.fade-up').forEach(el => observer.observe(el));
+
+  /* --- Contact Form Handler --- */
+ function handleSubmit(e) {
+    e.preventDefault();
+
+    const fname = document.getElementById("fname").value.trim();
+    const lname = document.getElementById("lname").value.trim();
+    const email = document.getElementById("email").value.trim();
+    const org = document.getElementById("org").value.trim();
+    const interest = document.getElementById("interest").value;
+    const message = document.getElementById("message").value.trim();
+
+    if (!fname) {
+        alert("Please enter your first name.");
+        return;
+    }
+
+    if (!email) {
+        alert("Please enter your email.");
+        return;
+    }
+
+    if (!message) {
+        alert("Please enter your message.");
+        return;
+    }
+
+    const btn = document.getElementById("submitBtn");
+    btn.disabled = true;
+    btn.textContent = "Sending...";
+
+    emailjs.send(
+        "service_16xukon",
+        "template_aj2abzg",
+        {
+            name: fname + " " + lname,
+            email: email,
+            org: org,
+            interest: interest,
+            message: message
+        }
+    )
+    .then(function () {
+
+        btn.textContent = "✓ Message Sent!";
+        btn.classList.add("sent");
+
+        document.getElementById("fname").value = "";
+        document.getElementById("lname").value = "";
+        document.getElementById("email").value = "";
+        document.getElementById("org").value = "";
+        document.getElementById("interest").selectedIndex = 0;
+        document.getElementById("message").value = "";
+
+        setTimeout(() => {
+            btn.textContent = "Send Message →";
+            btn.classList.remove("sent");
+            btn.disabled = false;
+        },3000);
+
+    })
+    .catch(function(error){
+
+        console.error(error);
+
+        alert("Failed to send message.");
+
+        btn.textContent = "Send Message →";
+        btn.disabled = false;
+
+    });
+}
+
+  /* --- Active Nav Highlight on Scroll --- */
+  const sections = document.querySelectorAll('section[id]');
+  const navItems = document.querySelectorAll('#navLinks li a');
+
+  window.addEventListener('scroll', () => {
+    let current = '';
+    sections.forEach(sec => {
+      if (window.scrollY >= sec.offsetTop - 100) current = sec.id;
+    });
+    navItems.forEach(a => {
+      a.classList.remove('active');
+      if (a.getAttribute('href') === '#' + current) a.classList.add('active');
+    });
+  });
+</script>
+<script src="https://cdn.jsdelivr.net/npm/@emailjs/browser@4/dist/email.min.js"></script>
+
+<script>
+emailjs.init({
+    publicKey: "dvnwy8rKGLSpxo5ut",
+});
+</script>
+</body>
+</html>
